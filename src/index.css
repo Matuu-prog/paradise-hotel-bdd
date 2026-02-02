@@ -1,0 +1,272 @@
+:root {
+  color-scheme: dark;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  background-color: #05070a;
+  color: #f4f6fa;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0b121f 0%, #05070a 45%, #040507 100%);
+  color: #f4f6fa;
+}
+
+#root {
+  min-height: 100vh;
+  background: linear-gradient(160deg, rgba(8, 12, 20, 0.9), rgba(5, 7, 11, 0.95));
+}
+
+a {
+ color: #80c7ff;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #b4dcff;
+}
+
+h1,
+ h2,
+ h3,
+ h4,
+ h5,
+ h6 {
+  color: #edf2ff;
+  margin-top: 0;
+}
+
+h2 {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+
+p {
+  color: rgba(244, 246, 250, 0.92);
+}
+
+.card {
+  background-color: rgba(18, 26, 38, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: inherit;
+  backdrop-filter: blur(6px);
+}
+.card .card-title {
+  color: #f1f5ff;
+}
+
+.card .card-text {
+  color: rgba(232, 238, 250, 0.85);
+}
+.card.bg-light,
+.card.bg-white,
+.card.bg-body {
+  background-color: rgba(24, 32, 46, 0.95) !important;
+  color: #f4f6fa;
+}
+small.text-muted {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.table {
+  color: inherit;
+  background-color: rgba(18, 26, 38, 0.9);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.table > :not(caption) > * > * {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+
+.form-control,
+.form-select,
+.input-group-text {
+  background-color: rgba(14, 20, 30, 0.85);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f4f6fa;
+}
+
+.form-control::placeholder,
+.form-select::placeholder {
+  color: rgba(244, 246, 250, 0.55);
+}
+
+.modal-content,
+.offcanvas {
+  background-color: rgba(15, 21, 31, 0.96);
+  color: #f4f6fa;
+}
+
+.btn-light {
+  background-color: #f4f6fa;
+  color: #0c111c;
+  border-color: transparent;
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #f4f6fa;
+}
+
+.btn-outline-light:hover,
+.btn-light:hover {
+  opacity: 0.92;
+}
+
+.card-header {
+  background: rgba(14, 20, 30, 0.92);
+  color: #f4f6fa;
+  border-bottom: 1px solid rgba(125, 174, 255, 0.15);
+}
+
+.list-group-item {
+  background: rgba(11, 17, 26, 0.9);
+  color: rgba(241, 246, 255, 0.92);
+  border-color: rgba(125, 174, 255, 0.12);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.list-group-item:hover {
+  background: rgba(21, 31, 47, 0.95);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.list-group-item.active {
+  background: linear-gradient(135deg, #7daeff, #638cf5);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(73, 124, 216, 0.35);
+}
+
+/* 🎨 Personalización solo para los títulos h4 */
+h4 {
+  color: #ffffff !important; /* blanco pleno */
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.08); /* brillo suave opcional */
+}
+
+/* 🗓️ Contenedor de calendario y resumen */
+.d-flex.flex-column.flex-md-row.gap-3 {
+  align-items: center;
+  justify-content: center;
+  gap: 2rem; /* más espacio entre calendario y cuadro */
+  flex-wrap: wrap; /* por si se achica la pantalla */
+}
+
+/* Centrar el calendario en su contenedor */
+.react-datepicker {
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 📋 Cuadro de resumen blanco con sombras suaves */
+.card.bg-light.border-0.h-100 {
+  background-color: #ffffff !important;
+  color: #0b121f !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+  min-width: 240px; /* asegura que no se achique demasiado */
+  max-width: 280px;
+}
+
+/* Texto oscuro dentro del cuadro */
+.card.bg-light.border-0.h-100 .fw-semibold,
+.card.bg-light.border-0.h-100 div,
+.card.bg-light.border-0.h-100 .small {
+  color: #0b121f !important;
+}
+
+/* 🎨 Opcional: fondo blanco también para el calendario */
+.react-datepicker,
+.react-datepicker__month-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Alinear los meses del calendario mejor visualmente */
+.react-datepicker__month-container {
+  margin: 0 8px;
+}
+/* 🧭 Centrar el bloque completo (título, calendario y resumen) */
+.reserva-fechas-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Centrar el título "Seleccionar fechas" */
+.reserva-fechas-container h4,
+.reserva-fechas-container label,
+.reserva-fechas-container .form-label {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+/* 🗓️ Contenedor del calendario */
+.react-datepicker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+/* 📋 Resumen debajo del calendario */
+.resumen-fechas-card {
+  margin-top: 1.5rem;
+  background-color: #ffffff !important;
+  color: #0b121f !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  max-width: 320px;
+  padding: 1rem;
+}
+
+/* Texto oscuro dentro del resumen */
+.resumen-fechas-card div,
+.resumen-fechas-card .fw-semibold,
+.resumen-fechas-card .small {
+  color: #0b121f !important;
+}
+
+/* Opcional: calendario con sombra más sutil */
+.react-datepicker,
+.react-datepicker__month-container {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo solo para la tarjeta de habitación seleccionada en el panel del operador */
+.card-habitacion-seleccionada {
+  background-color: #ffffff !important;
+  color: #0b121f !important;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Texto dentro del card */
+.card-habitacion-seleccionada .fw-semibold,
+.card-habitacion-seleccionada .small,
+.card-habitacion-seleccionada .fw-bold {
+  color: #0b121f !important;
+}
