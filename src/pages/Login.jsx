@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Form, Button, Card, Container, Alert } from "react-bootstrap";
+import { Form, Button, Card, Container, Alert, Spinner } from "react-bootstrap";
 import NavbarUsuario from "../components/NavBarUsuario";
 import { supabase } from "../utils/supabaseClient";
 import { sanitizeAlphanumeric } from "../utils/validation";
@@ -9,11 +9,13 @@ function Login() {
   const [usuario, setUsuario] = useState("");
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setErrorMsg("");
+    setIsLoading(true);
 
     try {
       const { data: user, error } = await supabase
@@ -25,11 +27,13 @@ function Login() {
 
       if (error) {
         setErrorMsg("Error técnico: " + error.message);
+        setIsLoading(false);
         return;
       }
 
       if (!user) {
         setErrorMsg("Credenciales incorrectas.");
+        setIsLoading(false);
         return;
       }
 
@@ -44,6 +48,7 @@ function Login() {
       }
     } catch (err) {
       setErrorMsg("Error crítico de conexión.");
+      setIsLoading(false);
     }
   };
 
@@ -60,14 +65,13 @@ function Login() {
       <NavbarUsuario />
       
       <Container className="d-flex justify-content-center align-items-center flex-grow-1">
-        {/* Agregamos una Card con fondo sólido para que el texto no se pierda */}
         <Card 
           style={{ 
             width: "28rem", 
             borderRadius: "8px", 
             border: "none",
-            backgroundColor: "#FFFFFF", // Fondo sólido para legibilidad
-            boxShadow: "0 15px 35px rgba(0,0,0,0.2)" // Sombra para dar profundidad
+            backgroundColor: "#FFFFFF",
+            boxShadow: "0 15px 35px rgba(0,0,0,0.2)"
           }} 
           className="p-4 p-md-5"
         >
@@ -126,8 +130,19 @@ function Login() {
                   letterSpacing: "2px", 
                   fontWeight: "600"
                 }}
+                disabled={isLoading}
               >
-                ENTRAR AL SISTEMA
+                {isLoading ? (
+                  <Spinner
+                    as="span"
+                    animation="border"
+                    size="sm"
+                    role="status"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  "ENTRAR AL SISTEMA"
+                )}
               </Button>
             </Form>
           </Card.Body>
